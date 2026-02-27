@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Tidwan Sweet House</title>
+
+<style>
+body {
+    font-family: Arial;
+    background-color: #fff5f8;
+    text-align: center;
+}
+h1 { color: #d63384; }
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.item {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.item img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+button {
+    background: #ff69b4;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #d63384;
+}
+
+.cart {
+    margin-top: 40px;
+    background: white;
+    padding: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+}
+</style>
+</head>
+
+<body><center>
+    <img src="โลโก้.jpg" width="350">
+    <h1 style="font-size:50px;">🍰Tid wan Sweet House 🍪</h1>
+</center>
+
+<div class="menu">
+
+<div class="item">
+<img src="เค้กช็อกโกแลต.jpg">
+<h3>เค้กช็อกโกแลต</h3>
+<p>65 บาท</p>
+<button onclick="addToCart('เค้กช็อกโกแลต',65)">สั่งซื้อ</button>
+</div>
+
+<div class="item">
+<img src="เค้กส้ม.jpg">
+<h3>เค้กส้ม</h3>
+<p>60 บาท</p>
+<button onclick="addToCart('เค้กส้ม',60)">สั่งซื้อ</button>
+</div>
+
+<div class="item">
+<img src="โดนัทน้ำตาล.jpg">
+<h3>โดนัทน้ำตาล</h3>
+<p>25 บาท</p>
+<button onclick="addToCart('โดนัทน้ำตาล',25)">สั่งซื้อ</button>
+</div>
+
+<div class="item">
+<img src="ครัวซองค์.jpg">
+<h3>ครัวซองค์</h3>
+<p>40 บาท</p>
+<button onclick="addToCart('ครัวซองค์',40)">สั่งซื้อ</button>
+</div>
+
+<div class="item">
+<img src="คุกกี้เนยสด.jpg">
+<h3>คุกกี้เนยสด</h3>
+<p>35 บาท</p>
+<button onclick="addToCart('คุกกี้เนยสด',35)">สั่งซื้อ</button>
+</div>
+
+<div class="item">
+<img src="ชีสเค้ก.jpg">
+<h3>ชีสเค้ก</h3>
+<p>70 บาท</p>
+<button onclick="addToCart('ชีสเค้ก',70)">สั่งซื้อ</button>
+</div>
+
+<div class="item">
+<img src="ทาร์ตไข่.jpg">
+<h3>ทาร์ตไข่</h3>
+<p>30 บาท</p>
+<button onclick="addToCart('ทาร์ตไข่',30)">สั่งซื้อ</button>
+</div>
+
+<div class="item">
+<img src="บราวนี่.jpg">
+<h3>บราวนี่</h3>
+<p>45 บาท</p>
+<button onclick="addToCart('บราวนี่',45)">สั่งซื้อ</button>
+</div>
+
+<div class="item">
+<img src="มัฟฟินบลูเบอร์รี่.jpg">
+<h3>มัฟฟินบลูเบอร์รี่</h3>
+<p>50 บาท</p>
+<button onclick="addToCart('มัฟฟินบลูเบอร์รี่',50)">สั่งซื้อ</button>
+</div>
+
+<div class="item">
+<img src="เอแคร์.jpg">
+<h3>เอแคร์</h3>
+<p>35 บาท</p>
+<button onclick="addToCart('เอแคร์',35)">สั่งซื้อ</button>
+</div>
+
+</div>
+
+<div class="cart">
+<h2>🛒 ตะกร้าสินค้า</h2>
+<div id="cartItems"></div>
+<h3 id="total">ราคารวม: 0 บาท</h3>
+<button onclick="clearCart()">ล้างตะกร้า</button>
+</div>
+
+<script>
+let cart = {};
+let total = 0;
+
+function addToCart(name, price) {
+    if (cart[name]) {
+        cart[name].qty += 1;
+    } else {
+        cart[name] = { price: price, qty: 1 };
+    }
+    updateCart();
+}
+
+function removeItem(name) {
+    delete cart[name];
+    updateCart();
+}
+
+function updateCart() {
+    let cartDiv = document.getElementById("cartItems");
+    cartDiv.innerHTML = "";
+    total = 0;
+
+    for (let item in cart) {
+        let subtotal = cart[item].price * cart[item].qty;
+        total += subtotal;
+
+        cartDiv.innerHTML += `
+            <div class="cart-item">
+                <span>${item} x ${cart[item].qty} = ${subtotal} บาท</span>
+                <button onclick="removeItem('${item}')">❌</button>
+            </div>
+        `;
+    }
+
+    
+  document.getElementById("cart-total").innerHTML =
+    "ค่าสินค้า: " + total + " บาท<br>" +
+    "ค่าส่ง: 50 บาท<br>" +
+    "ยอดรวมทั้งหมด: " + grandTotal + " บาท";  
+}
+
+function clearCart() {
+    cart = {};
+    updateCart();
+}
+</script>
+<hr>
+
+<h2>📦 ข้อมูลการจัดส่ง</h2>
+
+<label>ชื่อผู้สั่ง:</label><br>
+<input type="text" placeholder="กรอกชื่อ"><br><br>
+
+<label>ที่อยู่จัดส่ง:</label><br>
+<textarea placeholder="กรอกที่อยู่" rows="4" cols="40"></textarea><br><br>
+<label>เบอร์โทร:</label><br>
+<input type="text" placeholder="กรอกเบอร์โทร"><br><br>
+
+<h2>💳 วิธีการชำระเงิน</h2>
+
+<input type="radio" name="payment"> โอนผ่านธนาคาร<br>
+<input type="radio" name="payment"> เก็บเงินปลายทาง<br>
+<input type="radio" name="payment"> พร้อมเพย์<br><br>
+
+</button><button onclick="alert('สั่งซื้อสำเร็จ ขอบคุณที่อุดหนุน 💕')">
+ยืนยันการสั่งซื้อ
+</button>
+<h3>📱 ติดต่อร้าน</h3>
+<p>Line: @tidwan</p>
+<p>โทร: 097-045-7789</p>
+</body>
+</html>
